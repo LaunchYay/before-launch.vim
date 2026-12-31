@@ -1,0 +1,15 @@
+name: test
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -q && sudo apt-get install -yq vim-nox neovim
+      - run: vim --version | head -1; vim -Nu NONE -es -S tests/run.vim; cat tests/result.txt
+      - run: nvim --version | head -1; rm tests/result.txt; nvim --clean --headless -S tests/run.vim; cat tests/result.txt
+      - run: vim -Nu NONE -es -c 'helptags doc' -c 'q'; cat doc/tags
