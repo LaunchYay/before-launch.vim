@@ -1,0 +1,60 @@
+*before_launch.txt*	What visitors would trip over in your pages
+
+Author:  LaunchYay <https://launchyay.com>
+License: MIT
+
+==============================================================================
+INTRODUCTION						*before_launch*
+
+Names what a visitor, a chat app or a search engine would trip over in your
+HTML, each at its place in the |quickfix| list: default titles, a forgotten
+noindex, addresses of your own computer, links to files that aren't there,
+lorem ipsum. It reads and changes nothing, and opens no connection.
+
+==============================================================================
+COMMANDS						*:BeforeLaunch*
+
+:BeforeLaunch		Read the page in front of you, saved or not. Links
+			that begin with / aren't looked up, because one page
+			doesn't say where the site begins.
+
+:BeforeLaunch {folder}	Read every .html file under {folder}, the one that
+			becomes the site, such as dist or public. Links that
+			begin with / count from there. node_modules,
+			bower_components and vendor are left out.
+
+Go through the list with |:cnext| and |:cprevious|. Type E hurts a launch,
+type W needs your judgment.
+
+==============================================================================
+WHAT IT NAMES						*before_launch-checks*
+
+- a title that is missing or still "Vite App", no description, no og:image or
+  one that isn't a whole address, no viewport
+- noindex that was meant for the test site
+- addresses that work on your own computer only, and those of a preview site
+- links and pictures whose file isn't there
+- lorem ipsum, TODO, "Your company here"
+- links that lead nowhere, pictures without alt, no lang, no h1 or several
+
+A layout or a partial without a <head> isn't asked for one. What a template
+fills in, such as {{ url }}, is left alone. Words inside a script or an SVG
+are skipped. It doesn't check whether your HTML is valid.
+
+==============================================================================
+FUNCTION						*before_launch#Look()*
+
+before_launch#Look({html}, {folder}, {root})
+			The same as a list of [byte, type, words]. {folder} is
+			where the page stands and {root} the folder that
+			becomes the site, both may be empty.
+
+==============================================================================
+ABOUT							*before_launch-about*
+
+Made by LaunchYay, where founders launch together every Tuesday. An AI agent
+helped to write it. The same check for a page that is online:
+https://launchyay.com/check
+Source: https://github.com/LaunchYay/before-launch.vim
+
+ vim:tw=78:ts=8:noet:ft=help:norl:
